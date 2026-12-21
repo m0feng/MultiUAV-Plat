@@ -1,3 +1,30 @@
+## 📊 实测数据 — Qwen3.8-Flash-Next（含跨局记忆）
+
+基于 `Agent4Drone` + `Qwen3.8-Flash-Next` 在 **MultiUAV-Plat 全量基准**（75 会话 / 1,500 题 / 9,396 检查项）上的完整评测结果。评测配置遵循原仓库 CheckUI 与 `llm_settings.example.json` 默认设置（`share_blackboard_by_session=True`、`reload_session=False`、`force_land=True`、`force_charge=True`、`timeout=500s`、单进程串行 `workers=1`、`temperature=0.1`）。
+
+### 全量总榜对比（vs 论文 arXiv:2606.31073）
+
+| 方法 + 后端模型 | Task Pass | 通过数 / 1500 | Avg. Check | Global Check | Fully Failed | API 调用数 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Agent4Drone + Qwen3.8-Flash-Next（含跨局记忆）** | **81.27%** | **1219 / 1500** | **90.92%** | **88.70%** (8334/9396) | **3.40%** (51) | **21,918** |
+| Agent4Drone + DeepSeek V4 Pro（论文 #1） | 70.27% | 1054 / 1500 | 84.86% | 82.82% | 6.20% (93) | >35,000 |
+| Agent4Drone + DeepSeek V4 Flash（论文 #2） | 69.60% | 1044 / 1500 | 83.40% | 80.76% | 6.80% (102) | — |
+| ReAct + DeepSeek V4 Pro（论文 #3） | 63.60% | 954 / 1500 | 79.72% | 73.09% | 7.87% (118) | — |
+| Agent4Drone + doubao-2-pro（论文 #4） | 57.93% | 869 / 1500 | 74.58% | 71.96% | 12.93% (194) | — |
+
+### 分场景 & 分难度结果
+
+| 场景（各 500 题） | Qwen3.8（含跨局记忆） | DeepSeek V4 Pro | Avg. Check | Global Check | Fully Failed |
+| --- | --- | --- | --- | --- | --- |
+| **Area_Search** | **89.80%** (449/500) | 79.80% | 96.31% | 95.11% | 1.20% (6) |
+| **Area_Assignment_and_Patrol** | **86.20%** (431/500) | 75.00% | 93.11% | 92.71% | 2.40% (12) |
+| **Target_Assignment** | **67.80%** (339/500) | 56.00% | 83.34% | 80.13% | 6.60% (33) |
+
+- **分难度（各 300 题）**：Easy **88.33%** | Intermediate **89.00%** | Moderate **86.00%** | Hard **85.67%** | Extreme **57.33%**（论文 DeepSeek V4 Pro 为 49.7%）。
+- **耗时与失败归因**：累计任务时间 55.09h（均 132.2s/题），总调用 21,918 次（输入 1.231B / 输出 18.96M tokens）；281 题未通过中含检查未全过 129 题、超 262K 上下文溢出 100 题、超 500s 超时 49 题、其他 3 题。
+
+---
+
 # MultiUAV-Plat 🚁
 
 **面向大语言模型的多无人机协同任务规划平台、基准与工作流框架**
