@@ -1,26 +1,22 @@
-## 📊 Benchmark Results — Qwen3.8-Flash-Next（含跨局记忆 / With Cross-Task Session Memory）
+## 📊 Benchmark Results — Qwen3.8-Flash-Next（含跨局记忆）
 
-Full evaluation on the **MultiUAV-Plat Benchmark** (75 sessions / 1,500 tasks / 9,396 checks) using `Agent4Drone` + `Qwen3.8-Flash-Next` under the repository's default CheckUI & `llm_settings.example.json` protocol (`share_blackboard_by_session=True`, `reload_session=False`, `force_land=True`, `force_charge=True`, `timeout=500s`, `workers=1`, `temperature=0.1`).
+Full evaluation on the **MultiUAV-Plat Benchmark** (75 sessions / 1,500 tasks / 9,396 checks) using `Agent4Drone` + `Qwen3.8-Flash-Next` (`share_blackboard_by_session=True`, `reload_session=False`, `force_land=True`, `force_charge=True`, `timeout=500s`, `workers=1`, `temperature=0.1`).
 
-### Overall Comparison (vs. Paper Leaderboard, arXiv:2606.31073)
+### Overall
 
-| Method + Backend | Task Pass | Passed / 1500 | Avg. Check | Global Check | Fully Failed | API Calls |
+| Experiment | Task Pass | Passed / 1500 | Avg. Check | Global Check | Fully Failed | API Calls |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Agent4Drone + Qwen3.8-Flash-Next（含跨局记忆）** | **81.27%** | **1219 / 1500** | **90.92%** | **88.70%** (8334/9396) | **3.40%** (51) | **21,918** |
-| Agent4Drone + DeepSeek V4 Pro (Paper #1) | 70.27% | 1054 / 1500 | 84.86% | 82.82% | 6.20% (93) | >35,000 |
-| Agent4Drone + DeepSeek V4 Flash (Paper #2) | 69.60% | 1044 / 1500 | 83.40% | 80.76% | 6.80% (102) | — |
-| ReAct + DeepSeek V4 Pro (Paper #3) | 63.60% | 954 / 1500 | 79.72% | 73.09% | 7.87% (118) | — |
-| Agent4Drone + doubao-2-pro (Paper #4) | 57.93% | 869 / 1500 | 74.58% | 71.96% | 12.93% (194) | — |
 
 ### By Scenario & Difficulty
 
-| Scenario (500 tasks each) | Qwen3.8（含跨局记忆） | DeepSeek V4 Pro | Avg. Check | Global Check | Fully Failed |
-| --- | --- | --- | --- | --- | --- |
-| **Area_Search** | **89.80%** (449/500) | 79.80% | 96.31% | 95.11% | 1.20% (6) |
-| **Area_Assignment_and_Patrol** | **86.20%** (431/500) | 75.00% | 93.11% | 92.71% | 2.40% (12) |
-| **Target_Assignment** | **67.80%** (339/500) | 56.00% | 83.34% | 80.13% | 6.60% (33) |
+| Scenario (500 tasks each) | Task Pass | Avg. Check | Global Check | Fully Failed |
+| --- | --- | --- | --- | --- |
+| **Area_Search** | **89.80%** (449/500) | 96.31% | 95.11% | 1.20% (6) |
+| **Area_Assignment_and_Patrol** | **86.20%** (431/500) | 93.11% | 92.71% | 2.40% (12) |
+| **Target_Assignment** | **67.80%** (339/500) | 83.34% | 80.13% | 6.60% (33) |
 
-- **By Difficulty (300 tasks each)**: Easy **88.33%** | Intermediate **89.00%** | Moderate **86.00%** | Hard **85.67%** | Extreme **57.33%** (Paper DeepSeek V4 Pro: 49.7%).
+- **By Difficulty (300 tasks each)**: Easy **88.33%** | Intermediate **89.00%** | Moderate **86.00%** | Hard **85.67%** | Extreme **57.33%**.
 - **Resource & Failure Summary**: 55.09h total task time (avg. 132.2s/task), 21,918 LLM calls (1.231B prompt / 18.96M completion tokens). Failed tasks (281): 129 check failures, 100 HTTP 400 (>262K context overflow), 49 timeouts (>500s), 3 incomplete/step-limit.
 
 ---
