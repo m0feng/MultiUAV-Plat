@@ -3,6 +3,7 @@
   "uav_base_url": "http://localhost:8000",
   "uav_api_key": "",
   "share_blackboard_by_session": true,
+  "enable_context_compaction": true,
   "toolchain_json_recording": false,
   "provider_configs": {
     "Ollama": {

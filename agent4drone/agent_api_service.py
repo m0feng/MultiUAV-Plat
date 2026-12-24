@@ -206,6 +206,10 @@ def initialize_agent_from_settings() -> UAVControlAgent:
         settings.get("toolchain_json_recording"),
         default=False,
     )
+    enable_context_compaction = bool_setting(
+        settings.get("enable_context_compaction"),
+        default=True,
+    )
     logger.info(
         "Agent blackboard sharing by session: %s",
         share_blackboard_by_session,
@@ -213,6 +217,10 @@ def initialize_agent_from_settings() -> UAVControlAgent:
     logger.info(
         "Agent tool-chain JSON recording: %s",
         toolchain_json_recording,
+    )
+    logger.info(
+        "Agent context compaction enabled: %s",
+        enable_context_compaction,
     )
 
     return UAVControlAgent(
@@ -230,6 +238,7 @@ def initialize_agent_from_settings() -> UAVControlAgent:
         max_context_length=resolved["max_context_length"],
         max_output_tokens=resolved["max_output_tokens"],
         supports_vision=resolved["supports_vision"],
+        enable_context_compaction=enable_context_compaction,
     )
 
 @asynccontextmanager
