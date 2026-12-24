@@ -1,23 +1,26 @@
-## 📊 实测数据 — Qwen3.8-Flash-Next（含跨局记忆）
+## 📊 实测数据 — Qwen3.8-Flash-Next
 
-基于 `Agent4Drone` + `Qwen3.8-Flash-Next` 在 **MultiUAV-Plat 全量基准**（75 会话 / 1,500 题 / 9,396 检查项）上的完整评测结果（`share_blackboard_by_session=True`、`reload_session=False`、`force_land=True`、`force_charge=True`、`timeout=500s`、单进程串行 `workers=1`、`temperature=0.1`）。
+基于 `Agent4Drone` + `Qwen3.8-Flash-Next` 在 **MultiUAV-Plat 全量基准**（75 会话 / 1,500 题 / 9,396 检查项）上的完整评测结果（`workers=1`、`timeout=500s`、`temperature=0.1`、`force_land=True`、`force_charge=True`），包含**标准隔离版（无跨局记忆）**与**跨局记忆优化版**两组完整对照实验。
 
 ### 总览
 
-| 实验 | Task Pass | 通过数 / 1500 | Avg. Check | Global Check | Fully Failed | API 调用数 |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Agent4Drone + Qwen3.8-Flash-Next（含跨局记忆）** | **81.27%** | **1219 / 1500** | **90.92%** | **88.70%** (8334/9396) | **3.40%** (51) | **21,918** |
+| 实验版本 | Task Pass | 通过数 / 1500 | Avg. Check | Global Check | Fully Failed | API 调用数 | 输入 Token |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Qwen3.8-Flash-Next（标准隔离版 / 无跨局记忆）** | **74.73%** | **1121 / 1500** | **86.33%** | **83.32%** (7829/9396) | **5.93%** (89) | 34,987 | 2.05B |
+| **Qwen3.8-Flash-Next（跨局记忆优化版）** | **81.27%** (`+6.54pp`) | **1219 / 1500** | **90.92%** (`+4.59pp`) | **88.70%** (8334/9396) | **3.40%** (51) | **21,918** (`-37.4%`) | **1.23B** (`-39.8%`) |
 
 ### 分场景 & 分难度
 
-| 场景（各 500 题） | Task Pass | Avg. Check | Global Check | Fully Failed |
-| --- | --- | --- | --- | --- |
-| **Area_Search** | **89.80%** (449/500) | 96.31% | 95.11% | 1.20% (6) |
-| **Area_Assignment_and_Patrol** | **86.20%** (431/500) | 93.11% | 92.71% | 2.40% (12) |
-| **Target_Assignment** | **67.80%** (339/500) | 83.34% | 80.13% | 6.60% (33) |
+| 场景（各 500 题） | 标准隔离版 | 跨局记忆优化版 | 优化增益 |
+| --- | --- | --- | --- |
+| **Area_Search** | 85.00% (425/500) | **89.80%** (449/500) | **+4.80pp** |
+| **Area_Assignment_and_Patrol** | 80.80% (404/500) | **86.20%** (431/500) | **+5.40pp** |
+| **Target_Assignment** | 58.40% (292/500) | **67.80%** (339/500) | **+9.40pp** |
 
-- **分难度（各 300 题）**：Easy **88.33%** | Intermediate **89.00%** | Moderate **86.00%** | Hard **85.67%** | Extreme **57.33%**。
-- **耗时与失败归因**：累计任务时间 55.09h（均 132.2s/题），总调用 21,918 次（输入 1.231B / 输出 18.96M tokens）；281 题未通过中含检查未全过 129 题、超 262K 上下文溢出 100 题、超 500s 超时 49 题、其他 3 题。
+- **分难度（各 300 题，标准隔离版 → 跨局记忆优化版）**：Easy `86.00%` → **88.33%** | Intermediate `85.00%` → **89.00%** | Moderate `78.00%` → **86.00%** | Hard `72.67%` → **85.67%**（`+13.00pp`） | Extreme `52.00%` → **57.33%**。
+- **配置说明与完整报告**：
+  - **标准隔离版（无跨局记忆）**（`--no-share-blackboard --reload-session`）：每题清空感知黑板并重载仿真地图状态，严格独立评测（[完整报告](benchmark/results/qwen3.8-flash-next_isolated/REPORT.md)）。
+  - **跨局记忆优化版**（`--share-blackboard --no-reload-session`）：在同一任务会话内跨题共享局部感知黑板（复现 CheckUI 与 `llm_settings.example.json` 默认配置），将超 262K 上下文溢出（HTTP 400）从 174 题降至 100 题（**-42.5%**）、API 请求减少 **37.4%**、总通过率提升 **+6.54pp**（[完整报告](benchmark/results/qwen3.8-flash-next_cross-task-memory/REPORT.md)）。
 
 ---
 
