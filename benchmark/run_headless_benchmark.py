@@ -236,6 +236,8 @@ def compute_summary(records: List[Dict[str, Any]], model: str) -> Dict[str, Any]
         total_prompt = sum(int((r.get("token_usage") or {}).get("prompt_tokens", 0)) for r in rows)
         total_completion = sum(int((r.get("token_usage") or {}).get("completion_tokens", 0)) for r in rows)
         total_calls = sum(int((r.get("token_usage") or {}).get("llm_calls", 0)) for r in rows)
+        total_compactions = sum(int((r.get("compaction_stats") or {}).get("compaction_events", 0)) for r in rows)
+        total_emergency_retries = sum(int((r.get("compaction_stats") or {}).get("emergency_retries", 0)) for r in rows)
         return {
             "total_tasks": total_tasks,
             "passed_tasks": passed_tasks,
@@ -250,6 +252,8 @@ def compute_summary(records: List[Dict[str, Any]], model: str) -> Dict[str, Any]
             "total_prompt_tokens": total_prompt,
             "total_completion_tokens": total_completion,
             "total_llm_calls": total_calls,
+            "total_compaction_events": total_compactions,
+            "total_emergency_compaction_retries": total_emergency_retries,
         }
 
     by_scenario: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
@@ -394,6 +398,7 @@ def run_session_tasks(
         agent_error: Optional[str] = None
         tool_names: List[str] = []
         token_usage: Dict[str, Any] = {}
+        compaction_stats: Dict[str, Any] = {}
 
         if cfg["dry_run"]:
             agent_output = "[DRY RUN]"
@@ -416,6 +421,7 @@ def run_session_tasks(
                     for step in steps
                 ]
                 token_usage = res.get("token_usage") or {}
+                compaction_stats = res.get("compaction_stats") or {}
                 if not agent_success and not agent_error:
                     agent_error = agent_output[:300]
             except TaskTimeoutException as exc:
@@ -457,6 +463,7 @@ def run_session_tasks(
             "tool_steps": len(tool_names),
             "tools": tool_names,
             "token_usage": token_usage,
+            "compaction_stats": compaction_stats,
             "output_preview": agent_output[:500],
             "statistics": {
                 "total_checks": task_total_checks,
@@ -520,6 +527,7 @@ def worker_loop(
                 verbose=False,
                 debug=False,
                 share_blackboard_by_session=cfg["share_blackboard"],
+                enable_context_compaction=cfg["context_compaction"],
                 toolchain_json_recording=False,
             )
 
@@ -570,6 +578,7 @@ def main() -> int:
     parser.add_argument("--force-charge", action=argparse.BooleanOptionalAction, default=True, help="Force charge all drones before each task (default: True)")
     parser.add_argument("--reload-session", action=argparse.BooleanOptionalAction, default=False, help="Reload session from file before each task (default: False, matches CheckUI)")
     parser.add_argument("--share-blackboard", action=argparse.BooleanOptionalAction, default=True, help="Share perception blackboard across tasks in the same session (default: True, matches llm_settings.example.json)")
+    parser.add_argument("--context-compaction", action=argparse.BooleanOptionalAction, default=True, help="Enable blackboard-aware context compaction middleware to prevent context window overflow (default: True)")
     parser.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True, help="Skip tasks already recorded in output_dir/results.jsonl (default: True)")
     parser.add_argument("--output-dir", default=str(REPO_DIR / "benchmark_runs" / "qwen3.8-flash-next"), help="Directory for results.jsonl and summary.json")
     parser.add_argument("--dry-run", action="store_true", help="Verify server startup, session import, and check APIs without calling the LLM")
@@ -640,6 +649,7 @@ def main() -> int:
         "force_charge": args.force_charge,
         "reload_session": args.reload_session,
         "share_blackboard": args.share_blackboard,
+        "context_compaction": args.context_compaction,
         "dry_run": args.dry_run,
         "output_dir": str(output_dir),
     }
@@ -652,6 +662,7 @@ def main() -> int:
         f"workers={effective_workers}, base_port={args.port}, model={args.model}, "
         f"force_land={args.force_land}, force_charge={args.force_charge}, "
         f"reload_session={args.reload_session}, share_blackboard={args.share_blackboard}, "
+        f"context_compaction={args.context_compaction}, "
         f"timeout={args.timeout:.0f}s, output_dir={output_dir}",
         flush=True,
     )
@@ -701,6 +712,7 @@ def main() -> int:
                         verbose=False,
                         debug=False,
                         share_blackboard_by_session=args.share_blackboard,
+                        enable_context_compaction=args.context_compaction,
                         toolchain_json_recording=False,
                     )
                 for s_idx, tot_s, sf in pending_session_items:

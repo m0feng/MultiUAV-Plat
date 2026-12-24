@@ -23,6 +23,7 @@ from langchain_ollama import ChatOllama
 from langchain_openai import ChatOpenAI
 
 from blackboard import PerceptionBlackboard
+from context_compaction import UAVContextCompactionMiddleware
 from uav_api_client import UAVAPIClient
 from uav_langchain_tools import create_uav_tools
 from logging_config import get_logger
@@ -697,6 +698,10 @@ class UAVControlAgent:
         max_context_length: Optional[int] = None,
         max_output_tokens: Optional[int] = None,
         supports_vision: Optional[bool] = None,
+        enable_context_compaction: bool = True,
+        context_compaction_soft_ratio: float = 0.45,
+        context_compaction_hard_ratio: float = 0.72,
+        context_compaction_keep_recent_turns: int = 6,
     ):
         self.client = UAVAPIClient(base_url, api_key=uav_api_key)
         self.verbose = verbose
@@ -716,6 +721,11 @@ class UAVControlAgent:
         self.max_empty_response_retries = 2
         self.share_blackboard_by_session = share_blackboard_by_session
         self.toolchain_json_recording = toolchain_json_recording
+        self.enable_context_compaction = bool(enable_context_compaction)
+        self.context_compaction_soft_ratio = float(context_compaction_soft_ratio)
+        self.context_compaction_hard_ratio = float(context_compaction_hard_ratio)
+        self.context_compaction_keep_recent_turns = int(context_compaction_keep_recent_turns)
+        self._context_compaction_middleware: Optional[UAVContextCompactionMiddleware] = None
         self._session_blackboards: Dict[str, PerceptionBlackboard] = {}
         logger.info(
             "Initializing UAVControlAgent provider=%s model=%s base_url=%s max_context_length=%s max_output_tokens=%s supports_vision=%s",
@@ -900,11 +910,41 @@ class UAVControlAgent:
         return build_system_prompt(self.tools)
 
     def _create_agent_runtime(self) -> Any:
-        return create_agent(
-            model=self.llm,
-            tools=self.tools,
-            system_prompt=self._build_system_prompt(),
-        )
+        middleware = []
+        if getattr(self, "enable_context_compaction", False):
+            compactor = UAVContextCompactionMiddleware(
+                max_context_length=self.max_context_length,
+                blackboard_provider=lambda: getattr(self, "blackboard", None),
+                soft_threshold_ratio=getattr(self, "context_compaction_soft_ratio", 0.45),
+                hard_threshold_ratio=getattr(self, "context_compaction_hard_ratio", 0.72),
+                keep_recent_turns=getattr(self, "context_compaction_keep_recent_turns", 6),
+            )
+            self._context_compaction_middleware = compactor
+            middleware.append(compactor)
+        else:
+            self._context_compaction_middleware = None
+
+        kwargs: Dict[str, Any] = {
+            "model": self.llm,
+            "tools": self.tools,
+            "system_prompt": self._build_system_prompt(),
+        }
+        if middleware:
+            kwargs["middleware"] = middleware
+        return create_agent(**kwargs)
+
+    def _current_compaction_stats(self) -> Dict[str, Any]:
+        compactor = getattr(self, "_context_compaction_middleware", None)
+        if compactor is not None and hasattr(compactor, "get_stats"):
+            return compactor.get_stats()
+        return {
+            "compaction_events": 0,
+            "hard_prune_events": 0,
+            "emergency_retries": 0,
+            "tool_messages_folded": 0,
+            "turns_dropped": 0,
+            "estimated_tokens_saved": 0,
+        }
 
     def _recursion_limit_for_steps(self) -> int:
         """Allow enough graph turns to complete the configured number of tool steps."""
@@ -1251,6 +1291,8 @@ Drones: {len(drones)} available
             "supports_vision": getattr(self, "supports_vision", False),
             "empty_response_retries": empty_response_retries,
             "share_blackboard_by_session": getattr(self, "share_blackboard_by_session", None),
+            "enable_context_compaction": getattr(self, "enable_context_compaction", False),
+            "compaction_stats": self._current_compaction_stats(),
         }
 
     def _record_toolchain_if_enabled(
@@ -1456,6 +1498,7 @@ Drones: {len(drones)} available
                         "intermediate_steps": all_intermediate_steps,
                         "token_usage": total_token_usage,
                         "empty_response_retries": empty_response_retries,
+                        "compaction_stats": self._current_compaction_stats(),
                     }
                     return self._record_toolchain_if_enabled(
                         result_payload,
@@ -1575,6 +1618,7 @@ Drones: {len(drones)} available
                 "intermediate_steps": intermediate_steps,
                 "token_usage": token_usage,
                 "empty_response_retries": empty_response_retries,
+                "compaction_stats": self._current_compaction_stats(),
             }
             return self._record_toolchain_if_enabled(
                 result_payload,
