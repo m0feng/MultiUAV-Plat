@@ -128,15 +128,24 @@ class JobCancelledException(Exception):
 class CancellationCallback(BaseCallbackHandler):
     """
     LangChain callback that checks if a job has been cancelled.
-    If so, it raises an exception to stop execution.
+    If so, it raises an exception to stop execution immediately.
     """
+
+    # Required so LangChain's CallbackManager propagates JobCancelledException
+    # instead of catching and logging it while letting the agent loop continue.
+    raise_error = True
+
     def __init__(self, job_id: str):
+        super().__init__()
         self.job_id = job_id
 
     def _check_cancellation(self):
         job = jobs.get(self.job_id)
         if job and job.status == JobStatus.CANCELLED:
             raise JobCancelledException(f"Job {self.job_id} was cancelled by user.")
+
+    def on_chat_model_start(self, serialized: Dict[str, Any], messages: List[Any], **kwargs: Any) -> Any:
+        self._check_cancellation()
 
     def on_llm_start(self, serialized: Dict[str, Any], prompts: List[str], **kwargs: Any) -> Any:
         self._check_cancellation()

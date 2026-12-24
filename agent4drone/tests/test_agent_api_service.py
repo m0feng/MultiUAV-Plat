@@ -4,17 +4,23 @@ import sys
 from types import SimpleNamespace
 
 from fastapi.testclient import TestClient
+from langchain_core.callbacks import CallbackManager
+import pytest
 
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
+import agent_api_service
 from agent_api_service import (
     app,
+    CancellationCallback,
     command_response_from_result,
     initialize_agent_from_settings,
+    JobCancelledException,
     jobs,
     JobInfo,
     JobStatus,
+    process_agent_command,
 )
 
 
@@ -265,3 +271,69 @@ def test_initialize_agent_allows_uav_env_overrides(monkeypatch):
 
     assert captured["base_url"] == "http://env-uav.test"
     assert captured["uav_api_key"] == "env-uav-key"
+
+
+def test_cancellation_callback_propagates_through_langchain_callback_manager():
+    job_id = "cancel-propagation-job"
+    jobs[job_id] = JobInfo(
+        job_id=job_id,
+        status=JobStatus.RUNNING,
+        created_at=datetime.now(),
+        command="fly",
+    )
+
+    try:
+        cb = CancellationCallback(job_id)
+        assert cb.raise_error is True
+
+        manager = CallbackManager(handlers=[cb])
+
+        # Should not raise while job is still running
+        manager.on_chat_model_start({}, [[]])
+        manager.on_llm_start({}, ["prompt"])
+        manager.on_tool_start({}, "input")
+        manager.on_chain_start({}, {"input": "x"})
+
+        # Once cancelled, CallbackManager MUST propagate JobCancelledException instead of swallowing it
+        jobs[job_id].status = JobStatus.CANCELLED
+        with pytest.raises(JobCancelledException):
+            manager.on_chat_model_start({}, [[]])
+        with pytest.raises(JobCancelledException):
+            manager.on_llm_start({}, ["prompt"])
+        with pytest.raises(JobCancelledException):
+            manager.on_tool_start({}, "input")
+        with pytest.raises(JobCancelledException):
+            manager.on_chain_start({}, {"input": "x"})
+    finally:
+        jobs.pop(job_id, None)
+
+
+def test_process_agent_command_aborts_immediately_when_job_cancelled(monkeypatch):
+    job_id = "cancel-mid-run-job"
+    jobs[job_id] = JobInfo(
+        job_id=job_id,
+        status=JobStatus.QUEUED,
+        created_at=datetime.now(),
+        command="long mission",
+    )
+    executed_steps = []
+
+    class FakeAgent:
+        def execute(self, command, callbacks=None, **kwargs):
+            manager = CallbackManager(handlers=list(callbacks or []))
+            executed_steps.append("step-1")
+            jobs[job_id].status = JobStatus.CANCELLED
+            # Triggers on_chat_model_start on the next turn; must raise and prevent step-2
+            manager.on_chat_model_start({}, [[]])
+            executed_steps.append("step-2")
+            return {"success": True, "output": "done [TASK DONE]", "intermediate_steps": []}
+
+    monkeypatch.setattr(agent_api_service, "agent_instance", FakeAgent())
+
+    try:
+        process_agent_command(job_id, "long mission")
+        assert executed_steps == ["step-1"]
+        assert jobs[job_id].status == JobStatus.CANCELLED
+        assert jobs[job_id].completed_at is not None
+    finally:
+        jobs.pop(job_id, None)
