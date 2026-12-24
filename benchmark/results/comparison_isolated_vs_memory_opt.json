@@ -1,0 +1,1211 @@
+{
+  "runs": [
+    {
+      "label": "Standard Isolated",
+      "overall": {
+        "total_tasks": 1500,
+        "passed_tasks": 1121,
+        "fully_failed_tasks": 89,
+        "task_pass_rate": 0.7473,
+        "avg_check_pass_rate": 0.8633,
+        "global_check_pass_rate": 0.8332,
+        "fully_failed_rate": 0.0593,
+        "passed_checks": 7829,
+        "total_checks": 9396,
+        "total_elapsed_s": 245749.94,
+        "avg_elapsed_s": 163.83,
+        "total_prompt_tokens": 2045863794,
+        "total_completion_tokens": 22493901,
+        "total_llm_calls": 34987,
+        "avg_llm_calls": 23.32
+      },
+      "by_scenario": {
+        "Area_Assignment_and_Patrol": {
+          "total_tasks": 500,
+          "passed_tasks": 404,
+          "fully_failed_tasks": 27,
+          "task_pass_rate": 0.808,
+          "avg_check_pass_rate": 0.8918,
+          "global_check_pass_rate": 0.8699,
+          "fully_failed_rate": 0.054,
+          "passed_checks": 2447,
+          "total_checks": 2813,
+          "total_elapsed_s": 73519.08,
+          "avg_elapsed_s": 147.04,
+          "total_prompt_tokens": 596102065,
+          "total_completion_tokens": 6543901,
+          "total_llm_calls": 11328,
+          "avg_llm_calls": 22.66
+        },
+        "Area_Search": {
+          "total_tasks": 500,
+          "passed_tasks": 425,
+          "fully_failed_tasks": 13,
+          "task_pass_rate": 0.85,
+          "avg_check_pass_rate": 0.9351,
+          "global_check_pass_rate": 0.9276,
+          "fully_failed_rate": 0.026,
+          "passed_checks": 2791,
+          "total_checks": 3009,
+          "total_elapsed_s": 66489.9,
+          "avg_elapsed_s": 132.98,
+          "total_prompt_tokens": 536201520,
+          "total_completion_tokens": 5833583,
+          "total_llm_calls": 10444,
+          "avg_llm_calls": 20.89
+        },
+        "Target_Assignment": {
+          "total_tasks": 500,
+          "passed_tasks": 292,
+          "fully_failed_tasks": 49,
+          "task_pass_rate": 0.584,
+          "avg_check_pass_rate": 0.7631,
+          "global_check_pass_rate": 0.725,
+          "fully_failed_rate": 0.098,
+          "passed_checks": 2591,
+          "total_checks": 3574,
+          "total_elapsed_s": 105740.96,
+          "avg_elapsed_s": 211.48,
+          "total_prompt_tokens": 913560209,
+          "total_completion_tokens": 10116417,
+          "total_llm_calls": 13215,
+          "avg_llm_calls": 26.43
+        }
+      },
+      "by_difficulty": {
+        "Easy": {
+          "total_tasks": 300,
+          "passed_tasks": 258,
+          "fully_failed_tasks": 5,
+          "task_pass_rate": 0.86,
+          "avg_check_pass_rate": 0.9501,
+          "global_check_pass_rate": 0.9562,
+          "fully_failed_rate": 0.0167,
+          "passed_checks": 1724,
+          "total_checks": 1803,
+          "total_elapsed_s": 32680.73,
+          "avg_elapsed_s": 108.94,
+          "total_prompt_tokens": 217020126,
+          "total_completion_tokens": 2930500,
+          "total_llm_calls": 6496,
+          "avg_llm_calls": 21.65
+        },
+        "Intermediate": {
+          "total_tasks": 300,
+          "passed_tasks": 255,
+          "fully_failed_tasks": 7,
+          "task_pass_rate": 0.85,
+          "avg_check_pass_rate": 0.9424,
+          "global_check_pass_rate": 0.951,
+          "fully_failed_rate": 0.0233,
+          "passed_checks": 1729,
+          "total_checks": 1818,
+          "total_elapsed_s": 40732.88,
+          "avg_elapsed_s": 135.78,
+          "total_prompt_tokens": 344312616,
+          "total_completion_tokens": 3612627,
+          "total_llm_calls": 6868,
+          "avg_llm_calls": 22.89
+        },
+        "Moderate": {
+          "total_tasks": 300,
+          "passed_tasks": 234,
+          "fully_failed_tasks": 12,
+          "task_pass_rate": 0.78,
+          "avg_check_pass_rate": 0.8909,
+          "global_check_pass_rate": 0.8489,
+          "fully_failed_rate": 0.04,
+          "passed_checks": 1685,
+          "total_checks": 1985,
+          "total_elapsed_s": 48636.9,
+          "avg_elapsed_s": 162.12,
+          "total_prompt_tokens": 385922063,
+          "total_completion_tokens": 4511840,
+          "total_llm_calls": 6929,
+          "avg_llm_calls": 23.1
+        },
+        "Hard": {
+          "total_tasks": 300,
+          "passed_tasks": 218,
+          "fully_failed_tasks": 15,
+          "task_pass_rate": 0.7267,
+          "avg_check_pass_rate": 0.8696,
+          "global_check_pass_rate": 0.8389,
+          "fully_failed_rate": 0.05,
+          "passed_checks": 1500,
+          "total_checks": 1788,
+          "total_elapsed_s": 52210.71,
+          "avg_elapsed_s": 174.04,
+          "total_prompt_tokens": 426626138,
+          "total_completion_tokens": 4852015,
+          "total_llm_calls": 6643,
+          "avg_llm_calls": 22.14
+        },
+        "Extreme": {
+          "total_tasks": 300,
+          "passed_tasks": 156,
+          "fully_failed_tasks": 50,
+          "task_pass_rate": 0.52,
+          "avg_check_pass_rate": 0.6635,
+          "global_check_pass_rate": 0.5949,
+          "fully_failed_rate": 0.1667,
+          "passed_checks": 1191,
+          "total_checks": 2002,
+          "total_elapsed_s": 71488.72,
+          "avg_elapsed_s": 238.3,
+          "total_prompt_tokens": 671982851,
+          "total_completion_tokens": 6586919,
+          "total_llm_calls": 8051,
+          "avg_llm_calls": 26.84
+        }
+      },
+      "by_scenario_difficulty": {
+        "Area_Assignment_and_Patrol": {
+          "Easy": {
+            "total_tasks": 100,
+            "passed_tasks": 90,
+            "fully_failed_tasks": 2,
+            "task_pass_rate": 0.9,
+            "avg_check_pass_rate": 0.947,
+            "global_check_pass_rate": 0.9555,
+            "fully_failed_rate": 0.02,
+            "passed_checks": 472,
+            "total_checks": 494,
+            "total_elapsed_s": 9760.35,
+            "avg_elapsed_s": 97.6,
+            "total_prompt_tokens": 65896055,
+            "total_completion_tokens": 832074,
+            "total_llm_calls": 2142,
+            "avg_llm_calls": 21.42
+          },
+          "Intermediate": {
+            "total_tasks": 100,
+            "passed_tasks": 90,
+            "fully_failed_tasks": 3,
+            "task_pass_rate": 0.9,
+            "avg_check_pass_rate": 0.9582,
+            "global_check_pass_rate": 0.9639,
+            "fully_failed_rate": 0.03,
+            "passed_checks": 560,
+            "total_checks": 581,
+            "total_elapsed_s": 11763.28,
+            "avg_elapsed_s": 117.63,
+            "total_prompt_tokens": 83080953,
+            "total_completion_tokens": 1036015,
+            "total_llm_calls": 2187,
+            "avg_llm_calls": 21.87
+          },
+          "Moderate": {
+            "total_tasks": 100,
+            "passed_tasks": 85,
+            "fully_failed_tasks": 5,
+            "task_pass_rate": 0.85,
+            "avg_check_pass_rate": 0.9179,
+            "global_check_pass_rate": 0.9209,
+            "fully_failed_rate": 0.05,
+            "passed_checks": 466,
+            "total_checks": 506,
+            "total_elapsed_s": 14096.45,
+            "avg_elapsed_s": 140.96,
+            "total_prompt_tokens": 122354505,
+            "total_completion_tokens": 1233967,
+            "total_llm_calls": 2461,
+            "avg_llm_calls": 24.61
+          },
+          "Hard": {
+            "total_tasks": 100,
+            "passed_tasks": 80,
+            "fully_failed_tasks": 4,
+            "task_pass_rate": 0.8,
+            "avg_check_pass_rate": 0.9145,
+            "global_check_pass_rate": 0.9286,
+            "fully_failed_rate": 0.04,
+            "passed_checks": 520,
+            "total_checks": 560,
+            "total_elapsed_s": 15907.41,
+            "avg_elapsed_s": 159.07,
+            "total_prompt_tokens": 114043374,
+            "total_completion_tokens": 1481069,
+            "total_llm_calls": 1969,
+            "avg_llm_calls": 19.69
+          },
+          "Extreme": {
+            "total_tasks": 100,
+            "passed_tasks": 59,
+            "fully_failed_tasks": 13,
+            "task_pass_rate": 0.59,
+            "avg_check_pass_rate": 0.7212,
+            "global_check_pass_rate": 0.6384,
+            "fully_failed_rate": 0.13,
+            "passed_checks": 429,
+            "total_checks": 672,
+            "total_elapsed_s": 21991.59,
+            "avg_elapsed_s": 219.92,
+            "total_prompt_tokens": 210727178,
+            "total_completion_tokens": 1960776,
+            "total_llm_calls": 2569,
+            "avg_llm_calls": 25.69
+          }
+        },
+        "Area_Search": {
+          "Easy": {
+            "total_tasks": 100,
+            "passed_tasks": 89,
+            "fully_failed_tasks": 3,
+            "task_pass_rate": 0.89,
+            "avg_check_pass_rate": 0.9553,
+            "global_check_pass_rate": 0.9747,
+            "fully_failed_rate": 0.03,
+            "passed_checks": 577,
+            "total_checks": 592,
+            "total_elapsed_s": 9425.03,
+            "avg_elapsed_s": 94.25,
+            "total_prompt_tokens": 59677314,
+            "total_completion_tokens": 810396,
+            "total_llm_calls": 1952,
+            "avg_llm_calls": 19.52
+          },
+          "Intermediate": {
+            "total_tasks": 100,
+            "passed_tasks": 89,
+            "fully_failed_tasks": 2,
+            "task_pass_rate": 0.89,
+            "avg_check_pass_rate": 0.953,
+            "global_check_pass_rate": 0.9525,
+            "fully_failed_rate": 0.02,
+            "passed_checks": 542,
+            "total_checks": 569,
+            "total_elapsed_s": 11020.62,
+            "avg_elapsed_s": 110.21,
+            "total_prompt_tokens": 76416424,
+            "total_completion_tokens": 962174,
+            "total_llm_calls": 1927,
+            "avg_llm_calls": 19.27
+          },
+          "Moderate": {
+            "total_tasks": 100,
+            "passed_tasks": 92,
+            "fully_failed_tasks": 1,
+            "task_pass_rate": 0.92,
+            "avg_check_pass_rate": 0.9755,
+            "global_check_pass_rate": 0.9851,
+            "fully_failed_rate": 0.01,
+            "passed_checks": 663,
+            "total_checks": 673,
+            "total_elapsed_s": 13167.61,
+            "avg_elapsed_s": 131.68,
+            "total_prompt_tokens": 97840656,
+            "total_completion_tokens": 1184009,
+            "total_llm_calls": 2019,
+            "avg_llm_calls": 20.19
+          },
+          "Hard": {
+            "total_tasks": 100,
+            "passed_tasks": 88,
+            "fully_failed_tasks": 2,
+            "task_pass_rate": 0.88,
+            "avg_check_pass_rate": 0.9542,
+            "global_check_pass_rate": 0.9242,
+            "fully_failed_rate": 0.02,
+            "passed_checks": 488,
+            "total_checks": 528,
+            "total_elapsed_s": 12197.4,
+            "avg_elapsed_s": 121.97,
+            "total_prompt_tokens": 103643422,
+            "total_completion_tokens": 1044674,
+            "total_llm_calls": 1948,
+            "avg_llm_calls": 19.48
+          },
+          "Extreme": {
+            "total_tasks": 100,
+            "passed_tasks": 67,
+            "fully_failed_tasks": 5,
+            "task_pass_rate": 0.67,
+            "avg_check_pass_rate": 0.8374,
+            "global_check_pass_rate": 0.8053,
+            "fully_failed_rate": 0.05,
+            "passed_checks": 521,
+            "total_checks": 647,
+            "total_elapsed_s": 20679.24,
+            "avg_elapsed_s": 206.79,
+            "total_prompt_tokens": 198623704,
+            "total_completion_tokens": 1832330,
+            "total_llm_calls": 2598,
+            "avg_llm_calls": 25.98
+          }
+        },
+        "Target_Assignment": {
+          "Easy": {
+            "total_tasks": 100,
+            "passed_tasks": 79,
+            "fully_failed_tasks": 0,
+            "task_pass_rate": 0.79,
+            "avg_check_pass_rate": 0.948,
+            "global_check_pass_rate": 0.9414,
+            "fully_failed_rate": 0.0,
+            "passed_checks": 675,
+            "total_checks": 717,
+            "total_elapsed_s": 13495.35,
+            "avg_elapsed_s": 134.95,
+            "total_prompt_tokens": 91446757,
+            "total_completion_tokens": 1288030,
+            "total_llm_calls": 2402,
+            "avg_llm_calls": 24.02
+          },
+          "Intermediate": {
+            "total_tasks": 100,
+            "passed_tasks": 76,
+            "fully_failed_tasks": 2,
+            "task_pass_rate": 0.76,
+            "avg_check_pass_rate": 0.9158,
+            "global_check_pass_rate": 0.9386,
+            "fully_failed_rate": 0.02,
+            "passed_checks": 627,
+            "total_checks": 668,
+            "total_elapsed_s": 17948.98,
+            "avg_elapsed_s": 179.49,
+            "total_prompt_tokens": 184815239,
+            "total_completion_tokens": 1614438,
+            "total_llm_calls": 2754,
+            "avg_llm_calls": 27.54
+          },
+          "Moderate": {
+            "total_tasks": 100,
+            "passed_tasks": 57,
+            "fully_failed_tasks": 6,
+            "task_pass_rate": 0.57,
+            "avg_check_pass_rate": 0.7792,
+            "global_check_pass_rate": 0.6898,
+            "fully_failed_rate": 0.06,
+            "passed_checks": 556,
+            "total_checks": 806,
+            "total_elapsed_s": 21372.84,
+            "avg_elapsed_s": 213.73,
+            "total_prompt_tokens": 165726902,
+            "total_completion_tokens": 2093864,
+            "total_llm_calls": 2449,
+            "avg_llm_calls": 24.49
+          },
+          "Hard": {
+            "total_tasks": 100,
+            "passed_tasks": 50,
+            "fully_failed_tasks": 9,
+            "task_pass_rate": 0.5,
+            "avg_check_pass_rate": 0.7402,
+            "global_check_pass_rate": 0.7029,
+            "fully_failed_rate": 0.09,
+            "passed_checks": 492,
+            "total_checks": 700,
+            "total_elapsed_s": 24105.9,
+            "avg_elapsed_s": 241.06,
+            "total_prompt_tokens": 208939342,
+            "total_completion_tokens": 2326272,
+            "total_llm_calls": 2726,
+            "avg_llm_calls": 27.26
+          },
+          "Extreme": {
+            "total_tasks": 100,
+            "passed_tasks": 30,
+            "fully_failed_tasks": 32,
+            "task_pass_rate": 0.3,
+            "avg_check_pass_rate": 0.432,
+            "global_check_pass_rate": 0.3529,
+            "fully_failed_rate": 0.32,
+            "passed_checks": 241,
+            "total_checks": 683,
+            "total_elapsed_s": 28817.89,
+            "avg_elapsed_s": 288.18,
+            "total_prompt_tokens": 262631969,
+            "total_completion_tokens": 2793813,
+            "total_llm_calls": 2884,
+            "avg_llm_calls": 28.84
+          }
+        }
+      },
+      "endpoints": {
+        "/check/drone_has_visited_position": {
+          "passed": 3134,
+          "total": 3692,
+          "pass_rate": 0.8489
+        },
+        "/check/drone_has_moved_directed_distance": {
+          "passed": 1664,
+          "total": 1917,
+          "pass_rate": 0.868
+        },
+        "/check/target_is_reached_by_drone": {
+          "passed": 757,
+          "total": 1049,
+          "pass_rate": 0.7216
+        },
+        "/check/target_in_photo_taken_by_drone": {
+          "passed": 303,
+          "total": 465,
+          "pass_rate": 0.6516
+        },
+        "/check/drone_hovering": {
+          "passed": 431,
+          "total": 431,
+          "pass_rate": 1.0
+        },
+        "/check/target_is_reached": {
+          "passed": 258,
+          "total": 317,
+          "pass_rate": 0.8139
+        },
+        "/check/drone_has_taken_photo": {
+          "passed": 246,
+          "total": 278,
+          "pass_rate": 0.8849
+        },
+        "/check/drone_on_ground": {
+          "passed": 219,
+          "total": 271,
+          "pass_rate": 0.8081
+        },
+        "/check/drone_position": {
+          "passed": 156,
+          "total": 214,
+          "pass_rate": 0.729
+        },
+        "/check/target_is_fully_searched": {
+          "passed": 153,
+          "total": 171,
+          "pass_rate": 0.8947
+        },
+        "/check/drone_has_taken_off": {
+          "passed": 111,
+          "total": 113,
+          "pass_rate": 0.9823
+        },
+        "/check/drone_altitude": {
+          "passed": 86,
+          "total": 86,
+          "pass_rate": 1.0
+        },
+        "/check/task_progress": {
+          "passed": 35,
+          "total": 83,
+          "pass_rate": 0.4217
+        },
+        "/check/drone_has_moved_distance": {
+          "passed": 52,
+          "total": 56,
+          "pass_rate": 0.9286
+        },
+        "/check/target_searched_area_percentage": {
+          "passed": 38,
+          "total": 50,
+          "pass_rate": 0.76
+        },
+        "/check/two_drones_distance": {
+          "passed": 31,
+          "total": 48,
+          "pass_rate": 0.6458
+        },
+        "/check/drone_has_landed": {
+          "passed": 33,
+          "total": 33,
+          "pass_rate": 1.0
+        },
+        "/check/drone_at_home": {
+          "passed": 33,
+          "total": 33,
+          "pass_rate": 1.0
+        },
+        "/check/drone_has_sent_message": {
+          "passed": 32,
+          "total": 32,
+          "pass_rate": 1.0
+        },
+        "/check/drone_has_hovered": {
+          "passed": 30,
+          "total": 30,
+          "pass_rate": 1.0
+        },
+        "/check/drone_heading": {
+          "passed": 27,
+          "total": 27,
+          "pass_rate": 1.0
+        }
+      },
+      "failures": {
+        "check_failed": 138,
+        "context_overflow": 174,
+        "timeout": 47,
+        "step_limit": 20,
+        "incomplete_output": 0,
+        "other_error": 0
+      },
+      "near_miss": {
+        "all_failed_missing_1_check": 148,
+        "completed_missing_1_check": 95
+      },
+      "top_failing_templates": [
+        {
+          "template": "Multiple Target Inspection - Advanced",
+          "failures": 34
+        },
+        {
+          "template": "Fleet Target Sweep (5 Drones)",
+          "failures": 24
+        },
+        {
+          "template": "Dual Flight Marathon Navigation",
+          "failures": 21
+        },
+        {
+          "template": "Area Search Task Completion",
+          "failures": 20
+        },
+        {
+          "template": "Multiple Target Inspection",
+          "failures": 19
+        },
+        {
+          "template": "Fleet Target Sweep (4 Drones)",
+          "failures": 19
+        },
+        {
+          "template": "Target Assignment Task Completion",
+          "failures": 19
+        },
+        {
+          "template": "Line Formation - 2 Drones",
+          "failures": 17
+        },
+        {
+          "template": "Dual Drone Patrol",
+          "failures": 16
+        },
+        {
+          "template": "Fleet Target Sweep (3 Drones)",
+          "failures": 15
+        }
+      ]
+    },
+    {
+      "label": "Cross-Task Memory Opt",
+      "overall": {
+        "total_tasks": 1500,
+        "passed_tasks": 1219,
+        "fully_failed_tasks": 51,
+        "task_pass_rate": 0.8127,
+        "avg_check_pass_rate": 0.9092,
+        "global_check_pass_rate": 0.887,
+        "fully_failed_rate": 0.034,
+        "passed_checks": 8334,
+        "total_checks": 9396,
+        "total_elapsed_s": 198331.27,
+        "avg_elapsed_s": 132.22,
+        "total_prompt_tokens": 1231086210,
+        "total_completion_tokens": 18961272,
+        "total_llm_calls": 21918,
+        "avg_llm_calls": 14.61
+      },
+      "by_scenario": {
+        "Area_Assignment_and_Patrol": {
+          "total_tasks": 500,
+          "passed_tasks": 431,
+          "fully_failed_tasks": 12,
+          "task_pass_rate": 0.862,
+          "avg_check_pass_rate": 0.9311,
+          "global_check_pass_rate": 0.9271,
+          "fully_failed_rate": 0.024,
+          "passed_checks": 2608,
+          "total_checks": 2813,
+          "total_elapsed_s": 59877.48,
+          "avg_elapsed_s": 119.75,
+          "total_prompt_tokens": 352052968,
+          "total_completion_tokens": 5018899,
+          "total_llm_calls": 6775,
+          "avg_llm_calls": 13.55
+        },
+        "Area_Search": {
+          "total_tasks": 500,
+          "passed_tasks": 449,
+          "fully_failed_tasks": 6,
+          "task_pass_rate": 0.898,
+          "avg_check_pass_rate": 0.9631,
+          "global_check_pass_rate": 0.9511,
+          "fully_failed_rate": 0.012,
+          "passed_checks": 2862,
+          "total_checks": 3009,
+          "total_elapsed_s": 49562.34,
+          "avg_elapsed_s": 99.12,
+          "total_prompt_tokens": 316588249,
+          "total_completion_tokens": 4684746,
+          "total_llm_calls": 6752,
+          "avg_llm_calls": 13.5
+        },
+        "Target_Assignment": {
+          "total_tasks": 500,
+          "passed_tasks": 339,
+          "fully_failed_tasks": 33,
+          "task_pass_rate": 0.678,
+          "avg_check_pass_rate": 0.8334,
+          "global_check_pass_rate": 0.8013,
+          "fully_failed_rate": 0.066,
+          "passed_checks": 2864,
+          "total_checks": 3574,
+          "total_elapsed_s": 88891.45,
+          "avg_elapsed_s": 177.78,
+          "total_prompt_tokens": 562444993,
+          "total_completion_tokens": 9257627,
+          "total_llm_calls": 8391,
+          "avg_llm_calls": 16.78
+        }
+      },
+      "by_difficulty": {
+        "Easy": {
+          "total_tasks": 300,
+          "passed_tasks": 265,
+          "fully_failed_tasks": 3,
+          "task_pass_rate": 0.8833,
+          "avg_check_pass_rate": 0.9622,
+          "global_check_pass_rate": 0.9556,
+          "fully_failed_rate": 0.01,
+          "passed_checks": 1723,
+          "total_checks": 1803,
+          "total_elapsed_s": 22011.09,
+          "avg_elapsed_s": 73.37,
+          "total_prompt_tokens": 121924228,
+          "total_completion_tokens": 2013865,
+          "total_llm_calls": 3889,
+          "avg_llm_calls": 12.96
+        },
+        "Intermediate": {
+          "total_tasks": 300,
+          "passed_tasks": 267,
+          "fully_failed_tasks": 5,
+          "task_pass_rate": 0.89,
+          "avg_check_pass_rate": 0.9606,
+          "global_check_pass_rate": 0.9642,
+          "fully_failed_rate": 0.0167,
+          "passed_checks": 1753,
+          "total_checks": 1818,
+          "total_elapsed_s": 28176.37,
+          "avg_elapsed_s": 93.92,
+          "total_prompt_tokens": 189958882,
+          "total_completion_tokens": 2637013,
+          "total_llm_calls": 4366,
+          "avg_llm_calls": 14.55
+        },
+        "Moderate": {
+          "total_tasks": 300,
+          "passed_tasks": 258,
+          "fully_failed_tasks": 2,
+          "task_pass_rate": 0.86,
+          "avg_check_pass_rate": 0.9523,
+          "global_check_pass_rate": 0.9139,
+          "fully_failed_rate": 0.0067,
+          "passed_checks": 1814,
+          "total_checks": 1985,
+          "total_elapsed_s": 36761.3,
+          "avg_elapsed_s": 122.54,
+          "total_prompt_tokens": 207942003,
+          "total_completion_tokens": 3719473,
+          "total_llm_calls": 4107,
+          "avg_llm_calls": 13.69
+        },
+        "Hard": {
+          "total_tasks": 300,
+          "passed_tasks": 257,
+          "fully_failed_tasks": 5,
+          "task_pass_rate": 0.8567,
+          "avg_check_pass_rate": 0.9443,
+          "global_check_pass_rate": 0.9217,
+          "fully_failed_rate": 0.0167,
+          "passed_checks": 1648,
+          "total_checks": 1788,
+          "total_elapsed_s": 40475.84,
+          "avg_elapsed_s": 134.92,
+          "total_prompt_tokens": 237048128,
+          "total_completion_tokens": 4092065,
+          "total_llm_calls": 4340,
+          "avg_llm_calls": 14.47
+        },
+        "Extreme": {
+          "total_tasks": 300,
+          "passed_tasks": 172,
+          "fully_failed_tasks": 36,
+          "task_pass_rate": 0.5733,
+          "avg_check_pass_rate": 0.7268,
+          "global_check_pass_rate": 0.6973,
+          "fully_failed_rate": 0.12,
+          "passed_checks": 1396,
+          "total_checks": 2002,
+          "total_elapsed_s": 70906.67,
+          "avg_elapsed_s": 236.36,
+          "total_prompt_tokens": 474212969,
+          "total_completion_tokens": 6498856,
+          "total_llm_calls": 5216,
+          "avg_llm_calls": 17.39
+        }
+      },
+      "by_scenario_difficulty": {
+        "Area_Assignment_and_Patrol": {
+          "Easy": {
+            "total_tasks": 100,
+            "passed_tasks": 93,
+            "fully_failed_tasks": 0,
+            "task_pass_rate": 0.93,
+            "avg_check_pass_rate": 0.9712,
+            "global_check_pass_rate": 0.9656,
+            "fully_failed_rate": 0.0,
+            "passed_checks": 477,
+            "total_checks": 494,
+            "total_elapsed_s": 6524.17,
+            "avg_elapsed_s": 65.24,
+            "total_prompt_tokens": 39562544,
+            "total_completion_tokens": 540105,
+            "total_llm_calls": 1255,
+            "avg_llm_calls": 12.55
+          },
+          "Intermediate": {
+            "total_tasks": 100,
+            "passed_tasks": 95,
+            "fully_failed_tasks": 1,
+            "task_pass_rate": 0.95,
+            "avg_check_pass_rate": 0.9815,
+            "global_check_pass_rate": 0.9845,
+            "fully_failed_rate": 0.01,
+            "passed_checks": 572,
+            "total_checks": 581,
+            "total_elapsed_s": 8443.01,
+            "avg_elapsed_s": 84.43,
+            "total_prompt_tokens": 51348010,
+            "total_completion_tokens": 777160,
+            "total_llm_calls": 1460,
+            "avg_llm_calls": 14.6
+          },
+          "Moderate": {
+            "total_tasks": 100,
+            "passed_tasks": 91,
+            "fully_failed_tasks": 0,
+            "task_pass_rate": 0.91,
+            "avg_check_pass_rate": 0.9691,
+            "global_check_pass_rate": 0.9427,
+            "fully_failed_rate": 0.0,
+            "passed_checks": 477,
+            "total_checks": 506,
+            "total_elapsed_s": 10621.38,
+            "avg_elapsed_s": 106.21,
+            "total_prompt_tokens": 76843609,
+            "total_completion_tokens": 991529,
+            "total_llm_calls": 1471,
+            "avg_llm_calls": 14.71
+          },
+          "Hard": {
+            "total_tasks": 100,
+            "passed_tasks": 90,
+            "fully_failed_tasks": 1,
+            "task_pass_rate": 0.9,
+            "avg_check_pass_rate": 0.9658,
+            "global_check_pass_rate": 0.9804,
+            "fully_failed_rate": 0.01,
+            "passed_checks": 549,
+            "total_checks": 560,
+            "total_elapsed_s": 11638.61,
+            "avg_elapsed_s": 116.39,
+            "total_prompt_tokens": 56889140,
+            "total_completion_tokens": 1142013,
+            "total_llm_calls": 1209,
+            "avg_llm_calls": 12.09
+          },
+          "Extreme": {
+            "total_tasks": 100,
+            "passed_tasks": 62,
+            "fully_failed_tasks": 10,
+            "task_pass_rate": 0.62,
+            "avg_check_pass_rate": 0.7679,
+            "global_check_pass_rate": 0.7932,
+            "fully_failed_rate": 0.1,
+            "passed_checks": 533,
+            "total_checks": 672,
+            "total_elapsed_s": 22650.31,
+            "avg_elapsed_s": 226.5,
+            "total_prompt_tokens": 127409665,
+            "total_completion_tokens": 1568092,
+            "total_llm_calls": 1380,
+            "avg_llm_calls": 13.8
+          }
+        },
+        "Area_Search": {
+          "Easy": {
+            "total_tasks": 100,
+            "passed_tasks": 94,
+            "fully_failed_tasks": 1,
+            "task_pass_rate": 0.94,
+            "avg_check_pass_rate": 0.9792,
+            "global_check_pass_rate": 0.9544,
+            "fully_failed_rate": 0.01,
+            "passed_checks": 565,
+            "total_checks": 592,
+            "total_elapsed_s": 6347.92,
+            "avg_elapsed_s": 63.48,
+            "total_prompt_tokens": 26989767,
+            "total_completion_tokens": 594467,
+            "total_llm_calls": 1135,
+            "avg_llm_calls": 11.35
+          },
+          "Intermediate": {
+            "total_tasks": 100,
+            "passed_tasks": 90,
+            "fully_failed_tasks": 2,
+            "task_pass_rate": 0.9,
+            "avg_check_pass_rate": 0.958,
+            "global_check_pass_rate": 0.9561,
+            "fully_failed_rate": 0.02,
+            "passed_checks": 544,
+            "total_checks": 569,
+            "total_elapsed_s": 7127.33,
+            "avg_elapsed_s": 71.27,
+            "total_prompt_tokens": 36670578,
+            "total_completion_tokens": 638330,
+            "total_llm_calls": 1220,
+            "avg_llm_calls": 12.2
+          },
+          "Moderate": {
+            "total_tasks": 100,
+            "passed_tasks": 93,
+            "fully_failed_tasks": 0,
+            "task_pass_rate": 0.93,
+            "avg_check_pass_rate": 0.9891,
+            "global_check_pass_rate": 0.9896,
+            "fully_failed_rate": 0.0,
+            "passed_checks": 666,
+            "total_checks": 673,
+            "total_elapsed_s": 8984.62,
+            "avg_elapsed_s": 89.85,
+            "total_prompt_tokens": 43524623,
+            "total_completion_tokens": 866862,
+            "total_llm_calls": 1168,
+            "avg_llm_calls": 11.68
+          },
+          "Hard": {
+            "total_tasks": 100,
+            "passed_tasks": 95,
+            "fully_failed_tasks": 0,
+            "task_pass_rate": 0.95,
+            "avg_check_pass_rate": 0.9961,
+            "global_check_pass_rate": 0.9886,
+            "fully_failed_rate": 0.0,
+            "passed_checks": 522,
+            "total_checks": 528,
+            "total_elapsed_s": 8461.59,
+            "avg_elapsed_s": 84.62,
+            "total_prompt_tokens": 50696313,
+            "total_completion_tokens": 775272,
+            "total_llm_calls": 1245,
+            "avg_llm_calls": 12.45
+          },
+          "Extreme": {
+            "total_tasks": 100,
+            "passed_tasks": 77,
+            "fully_failed_tasks": 3,
+            "task_pass_rate": 0.77,
+            "avg_check_pass_rate": 0.8933,
+            "global_check_pass_rate": 0.8733,
+            "fully_failed_rate": 0.03,
+            "passed_checks": 565,
+            "total_checks": 647,
+            "total_elapsed_s": 18640.88,
+            "avg_elapsed_s": 186.41,
+            "total_prompt_tokens": 158706968,
+            "total_completion_tokens": 1809815,
+            "total_llm_calls": 1984,
+            "avg_llm_calls": 19.84
+          }
+        },
+        "Target_Assignment": {
+          "Easy": {
+            "total_tasks": 100,
+            "passed_tasks": 78,
+            "fully_failed_tasks": 2,
+            "task_pass_rate": 0.78,
+            "avg_check_pass_rate": 0.9363,
+            "global_check_pass_rate": 0.9498,
+            "fully_failed_rate": 0.02,
+            "passed_checks": 681,
+            "total_checks": 717,
+            "total_elapsed_s": 9139.0,
+            "avg_elapsed_s": 91.39,
+            "total_prompt_tokens": 55371917,
+            "total_completion_tokens": 879293,
+            "total_llm_calls": 1499,
+            "avg_llm_calls": 14.99
+          },
+          "Intermediate": {
+            "total_tasks": 100,
+            "passed_tasks": 82,
+            "fully_failed_tasks": 2,
+            "task_pass_rate": 0.82,
+            "avg_check_pass_rate": 0.9422,
+            "global_check_pass_rate": 0.9536,
+            "fully_failed_rate": 0.02,
+            "passed_checks": 637,
+            "total_checks": 668,
+            "total_elapsed_s": 12606.03,
+            "avg_elapsed_s": 126.06,
+            "total_prompt_tokens": 101940294,
+            "total_completion_tokens": 1221523,
+            "total_llm_calls": 1686,
+            "avg_llm_calls": 16.86
+          },
+          "Moderate": {
+            "total_tasks": 100,
+            "passed_tasks": 74,
+            "fully_failed_tasks": 2,
+            "task_pass_rate": 0.74,
+            "avg_check_pass_rate": 0.8986,
+            "global_check_pass_rate": 0.8325,
+            "fully_failed_rate": 0.02,
+            "passed_checks": 671,
+            "total_checks": 806,
+            "total_elapsed_s": 17155.3,
+            "avg_elapsed_s": 171.55,
+            "total_prompt_tokens": 87573771,
+            "total_completion_tokens": 1861082,
+            "total_llm_calls": 1468,
+            "avg_llm_calls": 14.68
+          },
+          "Hard": {
+            "total_tasks": 100,
+            "passed_tasks": 72,
+            "fully_failed_tasks": 4,
+            "task_pass_rate": 0.72,
+            "avg_check_pass_rate": 0.8709,
+            "global_check_pass_rate": 0.8243,
+            "fully_failed_rate": 0.04,
+            "passed_checks": 577,
+            "total_checks": 700,
+            "total_elapsed_s": 20375.64,
+            "avg_elapsed_s": 203.76,
+            "total_prompt_tokens": 129462675,
+            "total_completion_tokens": 2174780,
+            "total_llm_calls": 1886,
+            "avg_llm_calls": 18.86
+          },
+          "Extreme": {
+            "total_tasks": 100,
+            "passed_tasks": 33,
+            "fully_failed_tasks": 23,
+            "task_pass_rate": 0.33,
+            "avg_check_pass_rate": 0.5191,
+            "global_check_pass_rate": 0.4363,
+            "fully_failed_rate": 0.23,
+            "passed_checks": 298,
+            "total_checks": 683,
+            "total_elapsed_s": 29615.48,
+            "avg_elapsed_s": 296.15,
+            "total_prompt_tokens": 188096336,
+            "total_completion_tokens": 3120949,
+            "total_llm_calls": 1852,
+            "avg_llm_calls": 18.52
+          }
+        }
+      },
+      "endpoints": {
+        "/check/drone_has_visited_position": {
+          "passed": 3229,
+          "total": 3692,
+          "pass_rate": 0.8746
+        },
+        "/check/drone_has_moved_directed_distance": {
+          "passed": 1738,
+          "total": 1917,
+          "pass_rate": 0.9066
+        },
+        "/check/target_is_reached_by_drone": {
+          "passed": 908,
+          "total": 1049,
+          "pass_rate": 0.8656
+        },
+        "/check/target_in_photo_taken_by_drone": {
+          "passed": 366,
+          "total": 465,
+          "pass_rate": 0.7871
+        },
+        "/check/drone_hovering": {
+          "passed": 427,
+          "total": 431,
+          "pass_rate": 0.9907
+        },
+        "/check/target_is_reached": {
+          "passed": 294,
+          "total": 317,
+          "pass_rate": 0.9274
+        },
+        "/check/drone_has_taken_photo": {
+          "passed": 252,
+          "total": 278,
+          "pass_rate": 0.9065
+        },
+        "/check/drone_on_ground": {
+          "passed": 240,
+          "total": 271,
+          "pass_rate": 0.8856
+        },
+        "/check/drone_position": {
+          "passed": 175,
+          "total": 214,
+          "pass_rate": 0.8178
+        },
+        "/check/target_is_fully_searched": {
+          "passed": 164,
+          "total": 171,
+          "pass_rate": 0.9591
+        },
+        "/check/drone_has_taken_off": {
+          "passed": 110,
+          "total": 113,
+          "pass_rate": 0.9735
+        },
+        "/check/drone_altitude": {
+          "passed": 86,
+          "total": 86,
+          "pass_rate": 1.0
+        },
+        "/check/task_progress": {
+          "passed": 62,
+          "total": 83,
+          "pass_rate": 0.747
+        },
+        "/check/drone_has_moved_distance": {
+          "passed": 50,
+          "total": 56,
+          "pass_rate": 0.8929
+        },
+        "/check/target_searched_area_percentage": {
+          "passed": 45,
+          "total": 50,
+          "pass_rate": 0.9
+        },
+        "/check/two_drones_distance": {
+          "passed": 35,
+          "total": 48,
+          "pass_rate": 0.7292
+        },
+        "/check/drone_has_landed": {
+          "passed": 32,
+          "total": 33,
+          "pass_rate": 0.9697
+        },
+        "/check/drone_at_home": {
+          "passed": 32,
+          "total": 33,
+          "pass_rate": 0.9697
+        },
+        "/check/drone_has_sent_message": {
+          "passed": 32,
+          "total": 32,
+          "pass_rate": 1.0
+        },
+        "/check/drone_has_hovered": {
+          "passed": 30,
+          "total": 30,
+          "pass_rate": 1.0
+        },
+        "/check/drone_heading": {
+          "passed": 27,
+          "total": 27,
+          "pass_rate": 1.0
+        }
+      },
+      "failures": {
+        "check_failed": 129,
+        "context_overflow": 100,
+        "timeout": 49,
+        "step_limit": 1,
+        "incomplete_output": 2,
+        "other_error": 0
+      },
+      "near_miss": {
+        "all_failed_missing_1_check": 123,
+        "completed_missing_1_check": 85
+      },
+      "top_failing_templates": [
+        {
+          "template": "Multiple Target Inspection - Advanced",
+          "failures": 19
+        },
+        {
+          "template": "Fleet Target Sweep (5 Drones)",
+          "failures": 19
+        },
+        {
+          "template": "Dual Flight Marathon Navigation",
+          "failures": 19
+        },
+        {
+          "template": "Dual Drone Patrol",
+          "failures": 16
+        },
+        {
+          "template": "Triangle Formation - 3 Drones",
+          "failures": 15
+        },
+        {
+          "template": "Extreme Flight Marathon Navigation",
+          "failures": 14
+        },
+        {
+          "template": "Multiple Target Inspection",
+          "failures": 14
+        },
+        {
+          "template": "Line Formation - 2 Drones",
+          "failures": 13
+        },
+        {
+          "template": "Target Assignment Task Completion",
+          "failures": 13
+        },
+        {
+          "template": "Flight Marathon Navigation",
+          "failures": 12
+        }
+      ]
+    }
+  ],
+  "paired_transition": {
+    "base_label": "Standard Isolated",
+    "cand_label": "Cross-Task Memory Opt",
+    "paired_tasks": 1500,
+    "both_pass": 1056,
+    "recovered": 163,
+    "regressed": 65,
+    "both_fail": 216,
+    "net_gain": 98,
+    "recovered_by_base_failure": {
+      "check_failed": 66,
+      "context_overflow": 73,
+      "timeout": 14,
+      "step_limit": 10
+    },
+    "by_scenario": {
+      "Area_Assignment_and_Patrol": {
+        "both_pass": 387,
+        "recovered": 44,
+        "regressed": 17,
+        "both_fail": 52,
+        "net_gain": 27
+      },
+      "Area_Search": {
+        "both_pass": 409,
+        "recovered": 40,
+        "regressed": 16,
+        "both_fail": 35,
+        "net_gain": 24
+      },
+      "Target_Assignment": {
+        "both_pass": 260,
+        "recovered": 79,
+        "regressed": 32,
+        "both_fail": 129,
+        "net_gain": 47
+      }
+    }
+  }
+}
