@@ -1,6 +1,6 @@
 {
-  "experiment_name": "Qwen3.8-Flash-Next（含跨局记忆）",
-  "experiment_name_en": "Qwen3.8-Flash-Next (With Cross-Task Session Memory)",
+  "experiment_name": "Qwen3.8-Flash-Next（跨局记忆优化版）",
+  "experiment_name_en": "Qwen3.8-Flash-Next (Cross-Task Session Memory Optimization)",
   "updated_at": "2026-12-20T21:46:14.836224",
   "model": "Qwen3.8-Flash-Next",
   "framework": "Agent4Drone",
