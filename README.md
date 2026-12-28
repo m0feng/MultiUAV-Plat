@@ -1,26 +1,28 @@
 ## 📊 Benchmark Results — Qwen3.8-Flash-Next
 
-Full evaluation on the **MultiUAV-Plat Benchmark** (75 sessions / 1,500 tasks / 9,396 checks) with `Agent4Drone` + `Qwen3.8-Flash-Next` (`workers=1`, `timeout=500s`, `temperature=0.1`, `force_land=True`, `force_charge=True`), comparing the **Standard Isolated** baseline against our **Cross-Task Memory Optimization** (`跨局记忆优化版`).
+Full evaluation on the **MultiUAV-Plat Benchmark** (75 sessions / 1,500 tasks / 9,396 checks) with `Agent4Drone` + `Qwen3.8-Flash-Next` (`workers=1`, `timeout=500s`, `temperature=0.1`, `force_land=True`, `force_charge=True`), across three progressive optimization stages (4,500 total evaluated tasks).
 
 ### Overall
 
-| Experiment | Task Pass | Passed / 1500 | Avg. Check | Global Check | Fully Failed | API Calls | Prompt Tokens |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **Qwen3.8-Flash-Next（标准隔离版 / Standard Isolated）** | **74.73%** | **1121 / 1500** | **86.33%** | **83.32%** (7829/9396) | **5.93%** (89) | 34,987 | 2.05B |
-| **Qwen3.8-Flash-Next（跨局记忆优化版 / Memory Opt.）** | **81.27%** (`+6.54pp`) | **1219 / 1500** | **90.92%** (`+4.59pp`) | **88.70%** (8334/9396) | **3.40%** (51) | **21,918** (`-37.4%`) | **1.23B** (`-39.8%`) |
+| Stage | Task Pass | Passed / 1500 | Avg. Check | Global Check | Fully Failed | HTTP 400 (>262K) | API Calls | Prompt Tokens |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **1. Standard Isolated（标准隔离版）** | 74.73% | 1121 / 1500 | 86.33% | 83.32% (7829/9396) | 5.93% (89) | 174 | 34,987 | 2.05B |
+| **2. + Cross-Task Memory（跨局记忆优化版）** | 81.27% (`+6.54pp`) | 1219 / 1500 | 90.92% | 88.70% (8334/9396) | 3.40% (51) | 100 | **21,918** (`-37.4%`) | 1.23B (`-39.8%`) |
+| **3. + Memory + Context Compaction（双优化版）** | **82.40%** (`+7.67pp`) | **1236 / 1500** | **91.40%** | 88.24% (8291/9396) | **3.00%** (45) | **0 (`-100%`)** | 22,729 (`-35.0%`) | **0.80B (`-61.0%`)** |
 
 ### By Scenario & Difficulty
 
-| Scenario (500 tasks each) | Standard Isolated | Cross-Task Memory Opt. | Gain |
-| --- | --- | --- | --- |
-| **Area_Search** | 85.00% (425/500) | **89.80%** (449/500) | **+4.80pp** |
-| **Area_Assignment_and_Patrol** | 80.80% (404/500) | **86.20%** (431/500) | **+5.40pp** |
-| **Target_Assignment** | 58.40% (292/500) | **67.80%** (339/500) | **+9.40pp** |
+| Scenario (500 tasks each) | Standard Isolated | Cross-Task Memory | **Memory + Compaction** | Total Gain |
+| --- | --- | --- | --- | --- |
+| **Area_Search** | 85.00% (425/500) | 89.80% (449/500) | **91.20%** (456/500) | **+6.20pp** |
+| **Area_Assignment_and_Patrol** | 80.80% (404/500) | 86.20% (431/500) | **86.40%** (432/500) | **+5.60pp** |
+| **Target_Assignment** | 58.40% (292/500) | 67.80% (339/500) | **69.60%** (348/500) | **+11.20pp** |
 
-- **By Difficulty (300 tasks each, Isolated → Memory Opt.)**: Easy `86.00%` → **88.33%** | Intermediate `85.00%` → **89.00%** | Moderate `78.00%` → **86.00%** | Hard `72.67%` → **85.67%** (`+13.00pp`) | Extreme `52.00%` → **57.33%**.
-- **Protocol & Reports**:
-  - **Standard Isolated** (`--no-share-blackboard --reload-session`): strict per-task reset of perception blackboard and simulator state ([Full Report](benchmark/results/qwen3.8-flash-next_isolated/REPORT.md)).
-  - **Cross-Task Memory Optimization** (`--share-blackboard --no-reload-session`): retains locally sensed target/obstacle coordinates on the session perception blackboard across sequential tasks in the same mission map, cutting HTTP 400 (>262K context) overflows by **42.5%** (`174` → `100`) and LLM calls by **37.4%** ([Full Report](benchmark/results/qwen3.8-flash-next_cross-task-memory/REPORT.md)).
+- **By Difficulty (300 tasks each, Isolated → Memory → Memory + Compaction)**: Easy `86.00%` → `88.33%` → **91.33%** | Intermediate `85.00%` → `89.00%` → **89.00%** | Moderate `78.00%` → `86.00%` → **86.33%** | Hard `72.67%` → **85.67%** → `83.00%` | **Extreme** `52.00%` → `57.33%` → **62.33%** (`+10.33pp`).
+- **Reports & Visual Analysis**:
+  - **Standard Isolated** (`--no-share-blackboard --reload-session`): strict per-task reset ([Report](benchmark/results/qwen3.8-flash-next_isolated/REPORT.md)).
+  - **Cross-Task Memory Opt.** (`--share-blackboard --no-reload-session`): session-level perception blackboard reuse ([Report](benchmark/results/qwen3.8-flash-next_cross-task-memory/REPORT.md)).
+  - **Memory + Context Compaction Opt.** (`--share-blackboard --context-compaction`): blackboard-aware context compaction middleware triggered on 693/1,500 tasks (6,715 events, 101,427 folded tool outputs, 0 dropped turns, **0 HTTP 400 overflows**, **-61.0%** prompt tokens vs. baseline) ([Report](benchmark/results/qwen3.8-flash-next_mem-and-compaction/REPORT.md) | [3-Stage Visual Comparison](benchmark/results/comparison_3stage_optimization.md)).
 
 ---
 
