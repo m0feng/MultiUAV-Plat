@@ -185,3 +185,19 @@ def test_cli_generates_markdown_json_and_charts(tmp_path):
     assert (charts_dir / "difficulty_curves.png").exists()
     assert (charts_dir / "failure_breakdown.png").exists()
     assert (charts_dir / "paired_transitions.png").exists()
+
+
+def test_cli_three_runs_pairs_baseline_against_final_stage(tmp_path):
+    p1 = tmp_path / "r1.jsonl"
+    p2 = tmp_path / "r2.jsonl"
+    p3 = tmp_path / "r3.jsonl"
+    p1.write_text(json.dumps(_make_record(task_id="t1", status="failed", passed_checks=0)) + "\n", encoding="utf-8")
+    p2.write_text(json.dumps(_make_record(task_id="t1", status="failed", passed_checks=1)) + "\n", encoding="utf-8")
+    p3.write_text(json.dumps(_make_record(task_id="t1", status="passed", passed_checks=2)) + "\n", encoding="utf-8")
+    out_json = tmp_path / "three.json"
+    rc = analyzer_main(["--run", f"Base={p1}", "--run", f"Mid={p2}", "--run", f"Final={p3}", "--output-json", str(out_json)])
+    assert rc == 0
+    data = json.loads(out_json.read_text(encoding="utf-8"))
+    assert data["paired_transition"]["base_label"] == "Base"
+    assert data["paired_transition"]["cand_label"] == "Final"
+    assert data["paired_transition"]["net_gain"] == 1
