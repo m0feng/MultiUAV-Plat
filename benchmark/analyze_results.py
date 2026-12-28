@@ -576,7 +576,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     paired: Optional[Dict[str, Any]] = None
     if len(loaded) >= 2:
         paired = compute_paired_transition(
-            loaded[0][0], loaded[0][1], loaded[1][0], loaded[1][1], timeout_s=args.timeout
+            loaded[0][0], loaded[0][1], loaded[-1][0], loaded[-1][1], timeout_s=args.timeout
         )
 
     chart_rel_paths: Dict[str, str] = {}
